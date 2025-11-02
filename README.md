@@ -113,6 +113,7 @@ The `devops/azure-pipelines.yml` file defines a basic CI pipeline that restores 
 This prototype demonstrates the architectural pattern for integrating LLMs into customer support workflows.  By substituting the stubbed services with real Azure implementations you can quickly evolve it into a production‑ready solution.
 
 Next Steps
+
 	•	Connect /api/analyze → OpenAI GPT-4o or Azure OpenAI
 	•	Connect /api/faq/query → Azure Cognitive Search
 	•	Connect /api/escalate → Azure DevOps or ServiceNow
