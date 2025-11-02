@@ -1,0 +1,23 @@
+<!--
+  Template for the chat component.  It iterates over the messages array
+  and renders each message with conditional classes based on the sender.
+  An input bar allows the user to type their message and send it with
+  either the button or the Enter key.  Accessibility labels are
+  provided for screen readers.
+-->
+<div class="chat-container">
+  <div class="message-stream">
+    <div *ngFor="let m of messages" [ngClass]="m.from" class="message">
+      {{ m.text }}
+    </div>
+  </div>
+  <div class="input-bar">
+    <input
+      [(ngModel)]="userInput"
+      (keyup.enter)="sendMessage()"
+      placeholder="Type your message..."
+      aria-label="Chat input"
+    />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>

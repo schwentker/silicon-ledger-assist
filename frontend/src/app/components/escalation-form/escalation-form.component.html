@@ -1,0 +1,13 @@
+<!--
+  Conditional form displayed when an escalation is required.  A
+  textarea captures the user's problem description and a submit button
+  triggers ticket creation.  Note that error handling is kept simple
+  for the prototype.  You can extend this component with form
+  validation as needed.
+-->
+<div *ngIf="show" class="escalation-form">
+  <h3>Need Additional Help?</h3>
+  <label for="reason">Describe your issue</label>
+  <textarea id="reason" [(ngModel)]="reason" placeholder="Describe your issue"></textarea>
+  <button (click)="submit()">Submit</button>
+</div>

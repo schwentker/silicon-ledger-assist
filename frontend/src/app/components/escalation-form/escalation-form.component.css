@@ -1,0 +1,38 @@
+/*
+  Basic styling for the escalation form.  The border and padding
+  differentiate the form from the rest of the chat interface.  A
+  consistent button style is applied to match the chat send button.
+*/
+
+.escalation-form {
+  border: 1px solid #ddd;
+  padding: 16px;
+  margin-top: 16px;
+  background-color: #fff8e1;
+}
+
+.escalation-form h3 {
+  margin-top: 0;
+}
+
+.escalation-form textarea {
+  width: 100%;
+  min-height: 80px;
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.escalation-form button {
+  padding: 8px 16px;
+  border: none;
+  background-color: #0078d4;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.escalation-form button:hover {
+  background-color: #005fa3;
+}

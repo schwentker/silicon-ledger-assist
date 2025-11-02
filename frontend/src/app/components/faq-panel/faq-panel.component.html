@@ -1,0 +1,13 @@
+<!--
+  The FAQ panel uses Angular Material's expansion panels to present
+  questions and answers in a compact and accessible way.  Only
+  render the accordion when there are results to show.
+-->
+<mat-accordion *ngIf="faqs && faqs.length">
+  <mat-expansion-panel *ngFor="let faq of faqs">
+    <mat-expansion-panel-header>
+      <mat-panel-title>{{ faq.question }}</mat-panel-title>
+    </mat-expansion-panel-header>
+    <p>{{ faq.answer }}</p>
+  </mat-expansion-panel>
+</mat-accordion>

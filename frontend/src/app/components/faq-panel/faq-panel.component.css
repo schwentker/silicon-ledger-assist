@@ -1,0 +1,10 @@
+/*
+  Minor styling for the FAQ panel.  Using :host ensures the styles are
+  scoped to this component only.  The margin separates the panel
+  visually from surrounding content.
+*/
+
+:host {
+  display: block;
+  margin-top: 16px;
+}

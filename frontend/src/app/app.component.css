@@ -1,0 +1,15 @@
+/*
+  The root element defines a basic layout for the overall app.  In a
+  real‑world deployment you would likely add global theming and
+  responsiveness here.  For this prototype a simple flex container
+  suffices to stack the child components vertically.
+*/
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  background-color: #f9f9f9;
+}
