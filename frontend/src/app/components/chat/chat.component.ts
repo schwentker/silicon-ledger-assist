@@ -1,7 +1,15 @@
-import { Component } from '@angular/core';
 import { ApiService } from '../../services/api.service';
-import { IntentResult } from '../../models/intent.model';
-
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import type { IntentResult } from '../../models/intent.model.js';
+@Component({
+  selector: 'app-chat',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './chat.component.html',
+  styleUrls: ['./chat.component.css']
+})
 /**
  * ChatComponent implements a very basic chat interface.  Users can enter
  * natural language queries and the component will use the ApiService to
@@ -10,11 +18,7 @@ import { IntentResult } from '../../models/intent.model';
  * you might use RxJS streams and a store for more predictable state
  * management.
  */
-@Component({
-  selector: 'app-chat',
-  templateUrl: './chat.component.html',
-  styleUrls: ['./chat.component.css']
-})
+
 export class ChatComponent {
   /**
    * All messages exchanged during the current session.  Each entry

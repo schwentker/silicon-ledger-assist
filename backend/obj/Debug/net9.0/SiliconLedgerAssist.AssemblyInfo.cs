@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SiliconLedgerAssist")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f6b077b3c40c7a3e8dcd2d4a082d61764d24620")]
 [assembly: System.Reflection.AssemblyProductAttribute("SiliconLedgerAssist")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SiliconLedgerAssist")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
