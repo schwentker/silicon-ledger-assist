@@ -2,6 +2,30 @@
 
 Silicon Ledger Assist is a prototype AI‑powered customer support chatbot for the fictional **Silicon Ledger Bank**.  The goal of the project is to demonstrate how large language models (LLMs) and semantic search can modernise digital banking support by answering common questions, guiding customers through self‑service flows and escalating complex issues to human representatives when appropriate.
 
+## Architecture Summary
++------------------------------+
+|        Angular Frontend      |
+|------------------------------|
+| Chat UI  | FAQ Panel | Form  |
+|  ↓             ↓        ↓    |
++------------------------------+
+               │  (HTTP / JSON)
+               ▼
++------------------------------+
+|         FastAPI Backend      |
+|------------------------------|
+|  /api/analyze     (LLM stub) |
+|  /api/faq/query   (FAQ stub) |
+|  /api/escalate    (Ticket stub) |
++------------------------------+
+               │
+               ▼
++------------------------------+
+|    Future Integrations       |
+|  OpenAI / Azure AI Studio    |
+|  Azure Cognitive Search      |
+|  Azure DevOps Tickets        |
++------------------------------+
 ## Project Structure
 
 The repository is organised into three main areas:
@@ -28,7 +52,16 @@ ng build --configuration production --output-path=dist
 
 ### Backend
 
-The backend is a minimal ASP.NET Core Web API project targeting .NET 8.  It contains controllers for each endpoint (`FaqController`, `IntentController`, `EscalationController`) and service classes that encapsulate business logic.  Stub implementations are provided for OpenAI integration, cognitive search and ticket creation.  Replace these stubs with real Azure SDK calls when connecting to Azure resources.
+The backend is a lightweight FastAPI app exposing three stubbed endpoints:
+
+Endpoint
+Purpose
+POST /api/analyze
+Classifies user intent and returns a grounded reply.
+POST /api/faq/query
+Retrieves related help articles (currently stubbed).
+POST /api/escalate
+Simulates ticket creation for complex issues.
 
 To build the backend:
 
@@ -37,6 +70,28 @@ cd backend
 dotnet restore
 dotnet build -c Release
 ```
+Current Workflow
+	1.	Chat Input
+The user enters a free-form question in the chat UI.
+	2.	Intent Analysis
+The message is sent to /api/analyze, where a stubbed OpenAIService determines whether the intent is:
+	•	Informational
+	•	Action-oriented
+	•	Escalation
+	3.	FAQ Retrieval
+For informational or actionable intents, the UI calls /api/faq/query to fetch related articles (stubbed).
+	4.	Escalation
+If escalation is required, the form calls /api/escalate — which would, in production, create a ticket (e.g., in Azure DevOps).
+
+⸻
+
+Goals
+
+This prototype shows a modular, upgradable design for agentic support:
+	•	LLM-powered intent routing
+	•	Human-in-the-loop escalation
+	•	Replaceable backend services (OpenAI ↔ Azure AI ↔ internal LLMs)
+	•	Frontend built for extensibility & low latency
 
 ### DevOps
 
@@ -56,3 +111,10 @@ The `devops/azure-pipelines.yml` file defines a basic CI pipeline that restores 
 4. If an escalation is needed or the user chooses to speak to a representative, the escalation form is shown.  Submitting the form calls `/api/escalate`, which would create a ticket in Azure DevOps and notify a support team.
 
 This prototype demonstrates the architectural pattern for integrating LLMs into customer support workflows.  By substituting the stubbed services with real Azure implementations you can quickly evolve it into a production‑ready solution.
+
+Next Steps
+	•	Connect /api/analyze → OpenAI GPT-4o or Azure OpenAI
+	•	Connect /api/faq/query → Azure Cognitive Search
+	•	Connect /api/escalate → Azure DevOps or ServiceNow
+	•	Add analytics & observability
+	•	Package for deployment (Azure App Service / AWS Amplify)
