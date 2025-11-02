@@ -119,3 +119,7 @@ Next Steps
 	•	Connect /api/escalate → Azure DevOps or ServiceNow
 	•	Add analytics & observability
 	•	Package for deployment (Azure App Service / AWS Amplify)
+
+🪄 License
+
+MIT © Sandbox Labs AI
